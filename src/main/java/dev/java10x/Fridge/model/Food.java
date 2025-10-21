@@ -1,8 +1,24 @@
 package dev.java10x.Fridge.model;
 
-import jakarta.persistence.Entity;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-@Entity //serve para conectar ao banco de dados .
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "food_table")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Food {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private LocalDate expirationDate;
+    private Integer quantity;
 }
